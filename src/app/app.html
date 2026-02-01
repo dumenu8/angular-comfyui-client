@@ -1,0 +1,213 @@
+<div class="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-slate-900 border-b border-slate-800 p-4 sticky top-0 z-10 shadow-lg backdrop-blur-sm bg-opacity-90">
+    <div class="container mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div
+          class="w-8 h-8 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+          C</div>
+        <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+          ComfyUI - QR Code Generator</h1>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700">
+          <div class="w-2.5 h-2.5 rounded-full"
+            [ngClass]="{'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]': isConnected(), 'bg-red-500': !isConnected()}">
+          </div>
+          <span class="text-xs font-medium text-slate-400">{{ isConnected() ? 'Connected' : 'Disconnected' }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+    <!-- Top Row: QR Configuration & Preview -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+
+      <!-- Top Left: QR Configuration -->
+      <div class="bg-slate-900 rounded-xl p-6 border border-slate-800 shadow-xl space-y-6 h-fit">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          QR Configuration
+        </h2>
+
+        <!-- Dimensions -->
+        <div class="mb-4">
+          <label for="size" class="block text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wide">Size
+            (px)</label>
+          <input type="number" id="size" [ngModel]="size()" (ngModelChange)="size.set($event)"
+            class="w-full bg-slate-950 text-slate-100 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition-all placeholder-slate-600">
+        </div>
+
+        <!-- QR Content Input -->
+        <div>
+          <label for="qrText" class="block text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wide">
+            QR Content (URL/Text)
+          </label>
+          <textarea id="qrText" [ngModel]="qrText()" (ngModelChange)="qrText.set($event)" rows="4"
+            placeholder="https://example.com"
+            class="w-full bg-slate-950 text-slate-100 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition-all resize-none placeholder-slate-600"></textarea>
+        </div>
+      </div>
+
+      <!-- Top Right: QR Preview -->
+      <div
+        class="bg-slate-900 rounded-xl p-6 border border-slate-800 shadow-xl flex flex-col items-center justify-center min-h-[300px]">
+        <h2
+          class="text-lg font-bold text-white mb-6 flex items-center self-start w-full border-b border-slate-800 pb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          QR Preview
+        </h2>
+
+        <div class="bg-white p-4 rounded-lg shadow-inner flex items-center justify-center overflow-hidden"
+          *ngIf="qrText(); else noQrPreview">
+          <img [src]="qrImageSrc()" alt="QR Code Preview" class="max-w-full h-auto shadow-sm border border-slate-200">
+        </div>
+        <ng-template #noQrPreview>
+          <div class="text-slate-500 text-center flex flex-col items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-2 opacity-20" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p>Enter content to preview QR code</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Generation & Result -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Bottom Left: Artistic Prompt & Controls -->
+      <div class="space-y-6">
+        <div class="bg-slate-900 rounded-xl p-6 border border-slate-800 shadow-xl">
+          <h2 class="text-lg font-bold text-white mb-4 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-400" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+            Generation Controls
+          </h2>
+
+          <label for="prompt" class="block text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wide">Artistic
+            Prompt</label>
+          <textarea id="prompt" [ngModel]="promptText()" (ngModelChange)="promptText.set($event)" rows="6"
+            placeholder="Enter your text to generate QR code..."
+            class="w-full bg-slate-950 text-slate-100 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition-all resize-none placeholder-slate-600 mb-6"></textarea>
+
+          <button (click)="generate()" [disabled]="isGenerating() || !isConnected()"
+            class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-slate-700 disabled:to-slate-700 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg shadow-lg transform active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2">
+            @if (!isGenerating()) {
+            <span>Generate QR Code</span>
+            }
+            @if (isGenerating()) {
+            <span class="flex items-center">
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                </path>
+              </svg>
+              Generating...
+            </span>
+            }
+          </button>
+
+          @if (statusMessage()) {
+          <div class="mt-4 text-xs text-center font-mono"
+            [ngClass]="{'text-green-400': !statusMessage().startsWith('Error'), 'text-red-400': statusMessage().startsWith('Error')}">
+            {{ statusMessage() }}
+          </div>
+          }
+        </div>
+
+        <!-- Progress Bar -->
+        @if (isGenerating() || progress() > 0) {
+        <div class="bg-slate-900 rounded-xl p-6 border border-slate-800 shadow-xl">
+          <div class="flex justify-between text-xs text-slate-400 mb-1">
+            <span>Progress</span>
+            <span>{{ progress() }}%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div
+              class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full transition-all duration-300 ease-out has-shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+              [style.width.%]="progress()"></div>
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- Bottom Right: Result Image & History -->
+      <div class="space-y-6">
+        <div
+          class="bg-slate-900 rounded-xl p-2 border border-slate-800 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col items-center justify-center group">
+          @if (currentImage(); as img) {
+          <div class="relative w-full h-full flex flex-col items-center p-4">
+            <div class="relative rounded-lg overflow-hidden shadow-2xl mb-4 max-h-[600px]">
+              <img [src]="img.url" alt="Generated QR Code" class="max-w-full h-auto object-contain rounded-lg">
+              <div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-lg pointer-events-none"></div>
+            </div>
+
+            @if (!isGenerating()) {
+            <a [href]="img.url" [download]="img.filename" target="_blank"
+              class="inline-flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2 px-6 rounded-full border border-slate-700 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download Image</span>
+            </a>
+            }
+          </div>
+          } @else {
+          <div class="text-center p-8">
+            <div
+              class="w-24 h-24 bg-slate-800 rounded-full mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-medium text-slate-300">No Image Generated</h3>
+            <p class="text-slate-500 mt-2 max-w-sm">Enter a prompt and click Generate to create a QR code.</p>
+          </div>
+          }
+        </div>
+
+        @if (history().length > 0) {
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3 uppercase tracking-wide">History</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3">
+            @for (img of history(); track img) {
+            <div (click)="currentImage.set(img)"
+              class="aspect-square rounded-lg bg-slate-800 overflow-hidden cursor-pointer border-2 border-transparent hover:border-indigo-500 transition-all relative group shadow-lg">
+              <img [src]="img.url" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+
+    </div>
+
+  </main>
+</div>

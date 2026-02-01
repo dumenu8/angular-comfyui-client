@@ -1,0 +1,66 @@
+{
+    "/ws": {
+        "target": "ws://localhost:9712",
+        "secure": false,
+        "ws": true,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/prompt": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/history": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/view": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/upload": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/system": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    },
+    "/object_info": {
+        "target": "http://localhost:9712",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "headers": {
+            "Origin": "http://localhost:9712"
+        }
+    }
+}
